@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern 2-bedroom tech house 3D</title>
+<meta name="claude:search" content="An interactive 3D model of a compact modern two-bedroom bungalow of about 80 square metres with a flat-look mono-pitch roof hidden behind a parapet, solar panels, an open-plan living and kitchen area, a home office and a small network closet. Drag to rotate, scroll to zoom, lift the roof away to see the furnished rooms inside, jump to a top-down floor plan view, and switch between day and night lighting. Below the model are the key specs, cost-saving choices and tech features.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, confident, a builder's spec sheet for a tech owner
+   IDEA: an architect's presentation model on a steel turntable
+   PICTURE: the live 3D house, roof that lifts off, day/night lighting
+   COLOUR and TYPE: steel panel, black, white, alarm red accent; Inter Tight + Inter
+   LAYOUT: model fills the first screen, spec strips stacked below */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#ffffff,#1f2327);--ink:light-dark(#111417,#eef1f3);--mute:light-dark(#4a535b,#a7b0b8);--line:light-dark(#b9c2c9,#30363c);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:12px}
+.top h1{font-size:clamp(26px,4vw,40px)}
+.top p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.stage{position:relative;height:min(72vh,680px);min-height:380px;background:#0f1215;border-radius:14px;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ctl{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;z-index:3}
+.ctl button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #3a4148;background:#1d2226ee;color:#eef1f3;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.ctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hint{position:absolute;right:12px;bottom:10px;color:#a7b0b8;font-size:13px;z-index:3}
+.lab{position:absolute;left:0;top:0;z-index:2;pointer-events:none;font:500 13px Inter,sans-serif;color:#fff;background:#111417d9;border:1px solid #ffffff30;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .3s}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:#a7b0b8;font-size:15px}
+</style>
+<section class="band">
+  <div class="top">
+    <div>
+      <h1>Modern 2-bed tech house, 80 m²</h1>
+      <p>Same footprint class as Lukoba, redrawn as a simple 10 × 8 m box with a hidden mono-pitch roof, solar-ready, and wired for a home office.</p>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="msg" id="msg">Loading 3D model…</div>
+    <canvas id="c" aria-label="Interactive 3D model of the house"></canvas>
+    <div class="ctl">
+      <button id="roofBtn" aria-pressed="false">Lift roof</button>
+      <button id="topBtn">Top view</button>
+      <button id="nightBtn" aria-pressed="false">Night</button>
+      <button id="resetBtn">Reset view</button>
+    </div>
+    <div class="hint">Drag to rotate · scroll or pinch to zoom</div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h2{font-size:20px;margin-bottom:10px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.kpi b{display:block;font:600 clamp(24px,3vw,32px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.hot b{color:var(--red)}
+.note{color:var(--mute);font-size:14px;margin:14px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:5px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="kpis">
+    <div class="kpi"><b>80 m²</b><span>10 m × 8 m plinth</span></div>
+    <div class="kpi"><b>2 + office</b><span>bedroom 2 doubles as office</span></div>
+    <div class="kpi"><b>1 bath</b><span>next to kitchen plumbing</span></div>
+    <div class="kpi hot"><b>KSh 3.5–4M</b><span>rough build target</span></div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Rooms</h2>
+      <table>
+        <tr><td>Open living + dining</td><td>6.5 × 4.5 m</td></tr>
+        <tr><td>Open kitchen + island</td><td>3.5 × 4.5 m</td></tr>
+        <tr><td>Master bedroom</td><td>3.6 × 3.5 m</td></tr>
+        <tr><td>Office / bedroom 2</td><td>4.6 × 3.5 m</td></tr>
+        <tr><td>Bathroom</td><td>1.8 × 1.7 m</td></tr>
+        <tr><td>Network closet</td><td>1.8 × 1.8 m</td></tr>
+        <tr><td>Front deck + canopy</td><td>outside</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h2>Where it saves material</h2>
+      <ul>
+        <li>Plain rectangle: shortest wall and foundation for the floor area</li>
+        <li>Mono-pitch iron-sheet roof behind a parapet: far less timber than a hip roof</li>
+        <li>No corridor: every room opens off the living area</li>
+        <li>Wet areas close together for short plumbing runs</li>
+        <li>Polished cement floors, standard window sizes, few large openings</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Tech features</h2>
+      <ul>
+        <li>Central network closet: fibre entry, router, UPS, small rack or NAS</li>
+        <li>Office with dedicated power circuit and wired desk</li>
+        <li>Empty conduit for network cable to every room</li>
+        <li>Roof slope kept clear for solar panels, wiring ready</li>
+        <li>Points for cameras, smart switches and a gate lock</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Concept model for discussion, not construction drawings. Cost is a rough guide based on a standard bungalow rate of about KSh 54,730 per m² (2025) less the savings above; have a local quantity surveyor price the real drawings.</p>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage=document.getElementById('stage'),cv=document.getElementById('c'),msg=document.getElementById('msg');
+if(!window.THREE||!THREE.OrbitControls){msg.textContent='The 3D viewer could not load. Please refresh the page.';}
+else{
+msg.remove();
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();const sky=new THREE.Color('#bcd3e3'),nightSky=new THREE.Color('#0b1020');S.background=sky.clone();
+const cam=new THREE.PerspectiveCamera(40,1,0.1,200);
+const home=new THREE.Vector3(15,11,17),tgt=new THREE.Vector3(0,1,0.5);
+cam.position.copy(home);
+const ctr=new THREE.OrbitControls(cam,cv);ctr.target.copy(tgt);ctr.enableDamping=true;ctr.maxPolarAngle=1.52;ctr.minDistance=6;ctr.maxDistance=45;ctr.update();
+
+const hemi=new THREE.HemisphereLight(0xffffff,0x6b7d55,0.75);S.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff3e0,1.1);sun.position.set(12,18,10);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:60});S.add(sun);
+
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
+const mat={wall:M('#eeece6'),inner:M('#f6f5f1'),char:M('#2b2f33'),wood:M('#8a5a35'),deck:M('#9b6a43'),conc:M('#b9b6ae'),grass:M('#7a9a5a'),path:M('#a8a49a'),
+ glass:new THREE.MeshStandardMaterial({color:'#8fc1d8',transparent:true,opacity:.35,roughness:.1,metalness:.2}),
+ sheet:new THREE.MeshStandardMaterial({color:'#7d858c',roughness:.5,metalness:.5}),
+ pv:new THREE.MeshStandardMaterial({color:'#1b2a4a',roughness:.3,metalness:.6}),
+ fab:M('#5d6b7a'),bed:M('#e7e2d8'),dark:M('#1c1f22'),
+ screen:new THREE.MeshStandardMaterial({color:'#0e1a2b',emissive:'#2a7fff',emissiveIntensity:.35}),
+ led:new THREE.MeshStandardMaterial({color:'#103010',emissive:'#33ff66',emissiveIntensity:1}),
+ strip:new THREE.MeshStandardMaterial({color:'#333',emissive:'#ffd9a0',emissiveIntensity:0})};
+
+function box(w,h,d,x,y,z,m,par){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;(par||S).add(o);return o}
+
+/* ground, plinth, floor */
+const g=box(80,.1,80,0,-.5,0,mat.grass);g.castShadow=false;
+box(10.5,.45,8.5,0,-.225,0,mat.conc);
+box(1.4,.06,5,.65,-.42,7.4,mat.path);
+
+/* wall builder: ops = [startAlong,endAlong,bottom,top,kind] */
+function wall(x1,z1,x2,z2,h,ops,m,t){
+  const len=Math.hypot(x2-x1,z2-z1),gr=new THREE.Group();gr.position.set(x1,0,z1);gr.rotation.y=-Math.atan2(z2-z1,x2-x1);
+  const seg=(a,b,y0,y1)=>{if(b-a>.01&&y1-y0>.01)box(b-a,y1-y0,t,(a+b)/2,(y0+y1)/2,0,m,gr)};
+  let cur=0;
+  for(const [a,b,y0,y1,k] of ops){seg(cur,a,0,h);seg(a,b,0,y0);seg(a,b,y1,h);
+    if(k==='glass'){box(b-a,y1-y0,.04,(a+b)/2,(y0+y1)/2,0,mat.glass,gr).castShadow=false;box(b-a,.06,t+.02,(a+b)/2,y1-.03,0,mat.char,gr);box(b-a,.06,t+.02,(a+b)/2,y0+.03,0,mat.char,gr);box(.06,y1-y0,t+.02,a+.03,(y0+y1)/2,0,mat.char,gr);box(.06,y1-y0,t+.02,b-.03,(y0+y1)/2,0,mat.char,gr)}
+    if(k==='door')box(b-a,y1-y0,.06,(a+b)/2,(y0+y1)/2,0,mat.wood,gr);
+    cur=b}
+  seg(cur,len,0,h);S.add(gr)}
+const H=3,T=.2,G='glass';
+wall(-5.1,4,5.1,4,H,[[1.6,4.6,0,2.4,G],[5.3,6.2,0,2.2,'door'],[7.6,9.3,1.0,2.2,G]],mat.wall,T);
+wall(-5.1,-4,5.1,-4,H,[[1.1,2.6,.9,2.2,G],[6.6,9.1,.9,2.2,G]],mat.wall,T);
+wall(-5,-4,-5,4,H,[[.6,1.8,.9,2.2,G],[5,7,.9,2.2,G]],mat.wall,T);
+wall(5,-4,5,4,H,[[1,2.5,.9,2.2,G],[4.5,6,1.0,2.2,G]],mat.wall,T);
+const IH=2.9,IT=.12;
+wall(-5,-.5,5,-.5,IH,[[2.6,3.4,0,2.1],[4.1,4.9,0,2.1],[5.8,6.6,0,2.1]],mat.inner,IT);
+wall(-1.4,-4,-1.4,-.5,IH,[],mat.inner,IT);
+wall(.4,-4,.4,-.5,IH,[[.6,1.4,0,2.1]],mat.inner,IT);
+wall(-1.4,-2.2,.4,-2.2,IH,[],mat.inner,IT);
+box(9.8,.02,7.8,0,.01,0,mat.conc).castShadow=false;
+
+/* front timber slats + deck + canopy */
+for(let i=0;i<8;i++)box(.07,2.9,.06,-4.95+i*.17,1.45,4.14,mat.wood);
+box(5.8,.16,2.2,-1.3,-.08,5.2,mat.deck);
+box(6.4,.14,1.9,-1.2,2.75,4.95,mat.char);
+const strip=box(6.2,.03,.05,-1.2,2.67,5.85,mat.strip);strip.castShadow=false;
+box(.1,2.7,.1,-4.3,1.35,5.8,mat.char);
+
+/* furniture */
+// master bedroom
+box(1.6,.45,2,-3.2,.23,-2.9,mat.bed);box(1.7,1,.08,-3.2,.5,-3.86,mat.wood);box(.45,.5,.4,-4.3,.25,-3.6,mat.wood);box(.6,2.2,1.2,-4.6,1.1,-1.3,mat.wood);
+// bath
+box(.4,.4,.6,-1.1,.2,-1.0,mat.bed);box(.6,.85,.45,.05,.42,-1.95,mat.bed);box(.04,2,1,-.5,1,-1.45,mat.glass).castShadow=false;
+// network closet
+box(.6,1.8,.6,-.95,.9,-3.6,mat.dark);for(let i=0;i<6;i++)box(.04,.03,.02,-1.15+i*.06,1.5-i%3*.25,-3.29,mat.led).castShadow=false;
+box(.45,.45,.35,-.2,.23,-3.7,mat.dark);box(1.6,.04,.35,-.5,2.3,-2.4,mat.char);
+// office
+box(2.6,.05,.7,2.75,.75,-3.5,mat.wood);box(.6,.72,.6,1.8,.36,-3.5,mat.dark);box(.05,.72,.6,4.0,.36,-3.5,mat.dark);
+for(const x of[2.1,2.75,3.4]){box(.6,.36,.03,x,1.08,-3.72,mat.screen).castShadow=false;box(.05,.25,.05,x,.86,-3.74,mat.dark)}
+box(.55,.9,.55,2.75,.45,-2.75,mat.dark);box(.9,.45,2,4.45,.23,-1.6,mat.fab);
+// living + dining
+box(2.6,.45,.9,-3,.23,2.6,mat.fab);box(2.6,.5,.2,-3,.7,3.0,mat.fab);box(.9,.4,.9,-4.2,.2,1.9,mat.fab);
+box(1,.35,.6,-3,.18,1.5,mat.wood);box(1.8,.5,.4,-3.5,.25,-.3,mat.dark);box(1.4,.8,.05,-3.5,1.3,-.42,mat.screen).castShadow=false;
+box(2.4,.02,1.8,-3,.02,1.8,M('#c9b89b')).castShadow=false;
+box(1.6,.06,.9,-.2,.75,2.1,mat.wood);for(const[dx,dz]of[[-.5,-.65],[.5,-.65],[-.5,.65],[.5,.65]])box(.42,.45,.42,-.2+dx,.23,2.1+dz,mat.dark);
+// kitchen
+box(.6,.9,3.2,4.65,.45,2.0,mat.inner);box(.64,.04,3.24,4.65,.92,2.0,mat.dark);box(.7,1.9,.7,4.6,.95,-.1,mat.sheet);
+box(1.8,.9,.8,2.9,.45,1.6,mat.inner);box(1.9,.05,.9,2.9,.92,1.6,mat.dark);
+
+/* roof group: parapet, sloped sheet, solar */
+const roof=new THREE.Group();S.add(roof);
+box(10.4,.6,.2,0,3.3,4.1,mat.char,roof);box(10.4,.45,.2,0,3.225,-4.1,mat.char,roof);
+box(.2,.6,8.4,-5.1,3.3,0,mat.char,roof);box(.2,.6,8.4,5.1,3.3,0,mat.char,roof);
+const sh=box(10,.06,8,0,3.22,0,mat.sheet,roof);sh.rotation.x=-Math.atan(.32/8);
+for(let i=0;i<3;i++)for(let j=0;j<2;j++){const p=box(1.0,.04,1.65,-3.6+i*1.15,3.35-j*.06,-.4-j*1.85,mat.pv,roof);p.rotation.x=-.12}
+box(10,.02,8,0,3.0,0,mat.inner,roof).visible=false;
+
+/* night lights */
+const pts=[[-3.2,-2.2],[-.5,-1.3],[2.7,-2.2],[-2,1.8],[3.3,1.8],[-1.2,5]].map(([x,z])=>{const l=new THREE.PointLight(0xffd6a0,0,7,2);l.position.set(x,2.5,z);S.add(l);return l});
+
+/* labels */
+const labs=[['Master bedroom',-3.2,-2.2],['Bath',-.5,-1.3],['Network closet',-.5,-3.1],['Office / bedroom 2',2.7,-1.9],['Living + dining',-2,1.4],['Kitchen',3.3,2.6],['Deck',-1.5,5.4]].map(([n,x,z])=>{const d=document.createElement('div');d.className='lab';d.textContent=n;stage.appendChild(d);return{d,v:new THREE.Vector3(x,1.6,z)}});
+
+let lifted=false,night=false,roofY=0;
+const roofBtn=document.getElementById('roofBtn'),nightBtn=document.getElementById('nightBtn');
+let fly=null;
+function flyTo(p,t){fly={p:p.clone(),t:t.clone()}}
+const topPos=new THREE.Vector3(0.01,24,7.5),topTgt=new THREE.Vector3(0,0,0.3),angPos=new THREE.Vector3(9,17,13);
+roofBtn.addEventListener('click',()=>{lifted=!lifted;roofBtn.setAttribute('aria-pressed',lifted);roofBtn.textContent=lifted?'Put roof back':'Lift roof';flyTo(lifted?angPos:home,lifted?topTgt:tgt)});
+document.getElementById('topBtn').addEventListener('click',()=>{if(!lifted){lifted=true;roofBtn.setAttribute('aria-pressed',true);roofBtn.textContent='Put roof back'}flyTo(topPos,topTgt)});
+ctr.addEventListener('start',()=>{fly=null});
+nightBtn.addEventListener('click',()=>{night=!night;nightBtn.setAttribute('aria-pressed',night);nightBtn.textContent=night?'Day':'Night';
+  S.background.copy(night?nightSky:sky);sun.intensity=night?.08:1.1;hemi.intensity=night?.12:.75;
+  pts.forEach(l=>l.intensity=night?1.4:0);mat.strip.emissiveIntensity=night?1.5:0;mat.screen.emissiveIntensity=night?1.2:.35});
+document.getElementById('resetBtn').addEventListener('click',()=>{lifted=false;roofBtn.setAttribute('aria-pressed',false);roofBtn.textContent='Lift roof';flyTo(home,tgt)});
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pv=new THREE.Vector3();
+function loop(){
+  const target=lifted?14:0;roofY=reduce?target:roofY+(target-roofY)*.08;roof.position.y=roofY;roof.visible=roofY<10;
+  if(fly){const k=reduce?1:.08;cam.position.lerp(fly.p,k);ctr.target.lerp(fly.t,k);if(cam.position.distanceTo(fly.p)<.05)fly=null}
+  ctr.update();R.render(S,cam);
+  const w=stage.clientWidth,h=stage.clientHeight,show=roofY>6;
+  for(const l of labs){pv.copy(l.v).project(cam);const vis=show&&pv.z<1;l.d.style.opacity=vis?1:0;
+    l.d.style.transform=`translate(${(pv.x*.5+.5)*w}px,${(-pv.y*.5+.5)*h}px) translate(-50%,-50%)`}
+  requestAnimationFrame(loop)}
+loop();
+}
+}
+</script>
+</body>
+</html>
